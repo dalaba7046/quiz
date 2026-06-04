@@ -1,0 +1,67 @@
+[
+    {
+    "id": 1,
+    "category": "sql",
+    "difficulty": "easy",
+    "stem": "要查詢 employees 表中每個部門 (dept_id) 的員工人數，應使用哪個子句搭配 COUNT(*)？",
+    "options": ["ORDER BY dept_id", "GROUP BY dept_id", "WHERE dept_id", "HAVING dept_id"],
+    "answerIndex": 1,
+    "explanation": "依某欄位分組做聚合，要用 GROUP BY。WHERE 是分組前過濾資料列；HAVING 是分組後過濾群組；ORDER BY 只負責排序。"
+  },
+    {
+    "id": 2,
+    "category": "sql",
+    "difficulty": "medium",
+    "stem": "查詢平均薪資大於 50000 的部門，下列哪個寫法正確？",
+    "options": [
+      "SELECT dept_id FROM emp WHERE AVG(salary) > 50000 GROUP BY dept_id",
+      "SELECT dept_id FROM emp GROUP BY dept_id HAVING AVG(salary) > 50000",
+      "SELECT dept_id FROM emp GROUP BY dept_id WHERE AVG(salary) > 50000",
+      "SELECT dept_id FROM emp HAVING AVG(salary) > 50000"
+    ],
+    "answerIndex": 1,
+    "explanation": "聚合函數 (AVG) 的條件過濾要放在 HAVING，且 HAVING 必須在 GROUP BY 之後。WHERE 不能直接用聚合函數。"
+  },
+    {
+    "id": 3,
+    "category": "sql",
+    "difficulty": "medium",
+    "stem": "想列出「從來沒有下過訂單」的客戶，customers 與 orders 以 customer_id 關聯。下列哪個寫法正確？",
+    "options": [
+      "SELECT c.* FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id",
+      "SELECT c.* FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.customer_id IS NULL",
+      "SELECT c.* FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.customer_id IS NOT NULL",
+      "SELECT c.* FROM customers c, orders o WHERE c.customer_id = o.customer_id"
+    ],
+    "answerIndex": 1,
+    "explanation": "LEFT JOIN 保留左表 (customers) 全部資料；沒有對應訂單的列，右表欄位會是 NULL，用 o.customer_id IS NULL 即可篩出「沒下過訂單」的客戶。也可用 NOT EXISTS。"
+  },
+    {
+    "id": 4,
+    "category": "sql",
+    "difficulty": "easy",
+    "stem": "INNER JOIN 與 LEFT JOIN 最主要的差別是？",
+    "options": [
+      "沒有差別，只是寫法不同",
+      "INNER JOIN 只回傳兩表都有對應的列；LEFT JOIN 會保留左表所有列，右表無對應則補 NULL",
+      "LEFT JOIN 比 INNER JOIN 快",
+      "INNER JOIN 不能用於兩個以上的表"
+    ],
+    "answerIndex": 1,
+    "explanation": "INNER JOIN 取交集（兩表都有對應才回傳）；LEFT JOIN 以左表為主，右表沒對應就補 NULL。理解這點才能正確處理「有/沒有對應資料」的查詢。"
+  },
+  {
+    "id": 5,
+    "category": "sql",
+    "difficulty": "medium",
+    "stem": "查詢每個客戶「最近一筆」訂單的日期，下列哪個寫法正確？",
+    "options": [
+      "SELECT customer_id, order_date FROM orders GROUP BY customer_id",
+      "SELECT customer_id, MAX(order_date) AS last_date FROM orders GROUP BY customer_id",
+      "SELECT customer_id, MIN(order_date) AS last_date FROM orders GROUP BY customer_id",
+      "SELECT customer_id, MAX(order_date) AS last_date FROM orders"
+    ],
+    "answerIndex": 1,
+    "explanation": "要取每個客戶的最新訂單日期，用 MAX(order_date) 並以 customer_id 分組（GROUP BY）。index 0 沒有聚合函數，拿不到最新日期；MIN 取到的是最早的訂單；最後一個少了 GROUP BY，會把整張表聚合成一列，得不到每個客戶的結果。"
+  }
+]
